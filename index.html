@@ -1154,8 +1154,8 @@ function renderBox(arrive){
   renderLights();
   tick();
 }
-/* The big finale: December 21 at 5 PM Pacific time. */
-const FINALE = new Date('2026-12-21T17:00:00-08:00');
+/* The big finale: December 21 at 5 PM Eastern time. */
+const FINALE = new Date('2026-12-21T17:00:00-05:00');
 function giftTimerHTML(id, cls, ribbon){
   return `<div class="gtimer ${cls}" id="${id}" role="timer"><div class="g-bow"><svg viewBox="-25 -20 50 34" aria-hidden="true">${bowAt(0, 4, ribbon)}</svg></div><div class="g-lid"></div><div class="g-body"><div class="g-tag"><p class="g-label"></p><div class="g-digits">${['days','hrs','min','sec'].map(u => `<span class="g-u"><b>00</b><i>${u}</i></span>`).join('<span class="g-colon">:</span>')}</div><p class="g-done" hidden></p></div></div></div>`;
 }
