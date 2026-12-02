@@ -395,6 +395,92 @@ footer{margin-top:30px;text-align:center;font-family:var(--display);font-size:28
 .mc .f svg{width:76%}
 .mc.got .f{background:color-mix(in srgb,var(--gold) 18%,var(--paper))}
 
+
+/* kitty digits */
+.dg-head{display:flex;justify-content:space-between;align-items:baseline;width:min(100%,320px);margin:0 auto 12px}
+.dg-round{font-size:14px;color:var(--ink-soft)}
+.dg-target{font-size:16px}
+.dg-target b{font-size:40px;font-weight:400;color:var(--berry);margin-left:6px}
+.dg-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,300px);margin:0 auto}
+.dg-n{height:66px;border:2.2px solid var(--ink);background:var(--paper);font-size:30px;padding:0;min-width:0;border-radius:50% 46% 52% 48%/48% 52% 46% 50%;box-shadow:2px 3px 0 rgba(34,38,59,.12)}
+.dg-n.on{background:var(--ink);color:var(--paper)}
+.dg-n.gone{visibility:hidden}
+.dg-ops{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.dg-op{width:56px;height:56px;border:2.2px solid var(--ink);background:var(--gold-w);font-size:28px;padding:0;border-radius:12px 9px 11px 8px}
+.dg-op.on{background:var(--ink);color:var(--paper)}
+/* purrling bee */
+.bee-word{min-height:44px;text-align:center;font-size:32px;letter-spacing:.06em;margin:0 0 4px}
+.bee-word .c{color:var(--gold);color:#c48a1e}
+.bee-word .ph{color:var(--line);font-size:20px;letter-spacing:0}
+.hive{position:relative;width:250px;height:250px;margin:0 auto}
+.cellx{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border:2.2px solid var(--ink);background:var(--paper);font-size:30px;padding:0;border-radius:50% 46% 52% 48%;transform:rotate(calc(var(--i) * 60deg)) translateY(-84px) rotate(calc(var(--i) * -60deg))}
+.cellx.mid{transform:none;background:var(--gold)}
+.cellx:active{transform:rotate(calc(var(--i) * 60deg)) translateY(-84px) rotate(calc(var(--i) * -60deg)) scale(.94)}
+.cellx.mid:active{transform:scale(.94)}
+.bee-count{text-align:center;margin:8px 0 6px;font-size:15px}
+.bee-found{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:340px;margin:0 auto}
+.bee-found span{border:1.5px solid var(--line);padding:1px 8px;font-size:14px;border-radius:9px 6px 8px 5px;background:var(--paper)}
+/* rare breed */
+.rare-q{text-align:center;display:grid;gap:4px;margin-bottom:6px}
+.rare-q span{font-size:13px;color:var(--ink-soft)}
+.rare-q b{font-weight:400;font-size:22px}
+.rare-tries{text-align:center;font-size:13.5px;color:var(--ink-soft);margin:8px 0 0}
+.rare-res{display:grid;gap:8px;width:min(100%,340px);margin:14px auto 0}
+.rare-row{display:grid;grid-template-columns:1fr auto;gap:0 10px;border:2px solid var(--ink);padding:8px 12px;background:var(--paper)}
+.rare-row span{font-size:13px;color:var(--ink-soft)}
+.rare-row b{grid-row:span 2;align-self:center;font-weight:400;font-size:20px;text-transform:capitalize;text-align:right}
+.rare-row i{font-style:normal;font-size:14px;color:var(--berry)}
+.rare-total{text-align:center;font-size:17px;margin:12px 0 0}
+.rare-total b{font-weight:400;font-size:28px;color:var(--berry)}
+/* mini mews */
+.xw{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,280px);margin:0 auto;border:2.6px solid var(--ink);background:var(--paper)}
+.xw button{position:relative;aspect-ratio:1;border:0;border-right:1.4px solid var(--line);border-bottom:1.4px solid var(--line);background:var(--paper);font-size:30px;padding:0;min-width:0}
+.xw button.word{background:var(--sky-w)}
+.xw button.sel{background:var(--gold-w);box-shadow:inset 0 0 0 2.5px var(--gold)}
+.xw button.bad{color:var(--berry)}
+.xw button.ok{color:var(--pine)}
+.xw small{position:absolute;left:4px;top:2px;font-size:11px;color:var(--ink-soft)}
+.xw-clue{width:min(100%,340px);margin:12px auto 0;padding:9px 12px;border:2px solid var(--ink);background:var(--gold-w);font-size:15px;text-align:center;min-height:44px}
+.xw-clue b{font-weight:400;color:var(--berry);margin-right:6px}
+.xw-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;width:min(100%,360px);margin:12px auto 0;font-size:13.5px}
+.xw-list h4{margin:0 0 2px;font-weight:400;font-size:14px;color:var(--berry)}
+.xw-list p{margin:0;line-height:1.35}
+/* twinkle */
+.lt-wire{position:relative;width:min(100%,300px);margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.lt-b{aspect-ratio:1;border:0;background:none;padding:0;min-width:0}
+.lt-b svg{width:80%;height:80%;transition:filter .2s}
+.lt-b.on svg{filter:drop-shadow(0 0 6px var(--glow))}
+/* cat-o-gram */
+.cg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;width:min(100%,360px);margin:0 auto}
+.cg-word{display:flex;gap:3px}
+.cg-l{display:flex;flex-direction:column;align-items:center;width:24px;border:0;background:none;padding:0;min-width:0}
+.cg-l b{display:block;width:24px;height:28px;border-bottom:2px solid var(--ink);font-weight:400;font-size:21px;line-height:28px}
+.cg-l i{font-style:normal;font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.cg-l.sel b{background:var(--gold-w)}
+.cg-l.same b{background:rgba(217,164,64,.12)}
+.cg-l.fixed b{color:var(--pine)}
+/* jingle says */
+.sm-pad{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,280px);margin:0 auto}
+.sm-b{aspect-ratio:1;border:2.4px solid var(--ink);padding:10px;min-width:0;background:color-mix(in srgb,var(--bc) 22%,var(--paper));border-radius:18px 12px 16px 10px;transition:transform .1s}
+.sm-b svg{width:70%;height:70%}
+.sm-b.lit{background:var(--bc);transform:scale(1.06) rotate(-3deg)}
+.sm-b:disabled{opacity:1;cursor:default}
+.sm-info{text-align:center;font-size:16px;margin:12px 0 0}
+/* fish catch */
+.fc{position:relative;width:min(100%,340px);height:360px;margin:0 auto;border:2.4px solid var(--ink);overflow:hidden;touch-action:none;background:linear-gradient(#e9eef6,#fbfbf8 70%);user-select:none;-webkit-user-select:none}
+.fc-item{position:absolute;left:0;top:0;width:36px;height:36px;will-change:transform;pointer-events:none}
+.fc-item svg,.fc-cat svg{width:100%;height:100%}
+.fc-cat{position:absolute;left:0;bottom:6px;width:66px;height:66px;will-change:transform;pointer-events:none}
+.fc-hud{display:flex;justify-content:space-between;width:min(100%,340px);margin:0 auto 6px;font-size:15px}
+.fc-start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(252,251,247,.75)}
+/* odd cat out */
+.oc-grid{display:grid;gap:6px;width:min(100%,320px);margin:0 auto}
+.oc-c{aspect-ratio:1;border:1.6px solid var(--line);background:var(--paper);padding:4px;min-width:0;border-radius:10px 7px 9px 6px}
+.oc-c svg{width:100%;height:100%}
+.oc-c.found{border-color:var(--pine);background:color-mix(in srgb,var(--pine) 20%,var(--paper))}
+.oc-c.shake{animation:shake .35s}
+.oc-info{text-align:center;font-size:15px;margin:0 0 10px}
+
 /* finale */
 .crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px 6px;margin-top:16px}
 .crew figure{margin:0;text-align:center}
@@ -944,7 +1030,16 @@ const KINDS = {
   tango:['Fish & Yarn','logic grid','Fill every square with a fish or a yarn ball. Each row and column gets three of each, and never three of the same in a row. = means same, × means different.'],
   zip:['Yarn Trail','path','Draw one line from 1 that passes the numbers in order and fills every square. Drag to draw, drag back to undo.'],
   nono:['Pixel Paws','picture logic','Shade squares so every row and column matches its numbers. Something is hiding in there.'],
-  slider:['Scramble','sliding tiles','Slide the tiles into the empty space until the cat is back in one piece.']
+  slider:['Scramble','sliding tiles','Slide the tiles into the empty space until the cat is back in one piece.'],
+  digits:['Kitty Digits','number puzzle','Combine the numbers with + − × ÷ to hit the target. Tap a number, an operation, then another number. Three rounds, each one trickier.'],
+  bee:['Purrling Bee','word hive','Make words of 4 or more letters from the hive. Every word must use the middle letter, and letters can repeat. Find 15 words, or a word that uses all seven.'],
+  rare:['Rare Breed','rare-answer trivia','Any right answer counts, but the rarer it is, the more points it’s worth. Two rounds, three tries each.'],
+  cross:['Mini Mews','mini crossword','Fill the 4×4 grid. Tap a square to pick it, and tap it again to switch between across and down.'],
+  lights:['Twinkle','lights puzzle','Light up every bulb on the string. Tapping a bulb flips it and its neighbors above, below, left and right.'],
+  crypto:['Cat-o-gram','cryptogram','Each letter stands in for a different letter. Crack the code to read the message. Tap a letter, then type what you think it is.'],
+  simon:['Jingle Says','memory sequence','Watch the bells ring, then ring them back in the same order. Get to 8 in a row.'],
+  catch:['Fish Catch','arcade','Slide the cat left and right to catch 15 falling fish. Dodge the coal. Five misses or coal hits and it’s over.'],
+  odd:['Odd Cat Out','spot the difference','One cat in each crowd is a little different. Find it in all five rounds.']
 };
 const DAYS = {
   1:{breed:'Weasel', fact:'Justin’s own fluffy girl opens the very first box. White fur with grey and peach patches, a pink nose, and a tail like a feather duster.', g:'wordle', p:{answer:'MERRY'}},
@@ -952,29 +1047,23 @@ const DAYS = {
   3:{breed:'Siamese', fact:'Born almost all white. The dark points fill in as they grow, because the coolest parts of the body grow the darkest fur.', g:'memory', p:{icons:['star','flake','bauble','bell','mitten','fish']}},
   4:{breed:'Scottish Fold', fact:'Every Scottish Fold traces back to one barn cat named Susie, found in Scotland in 1961.', g:'ladder', p:{start:'COLD', end:'WARM', rungs:[['CORD','Rope, or what the tree lights plug in with'],['CARD','A holiday greeting that comes in the mail'],['WARD','Hospital wing, or “to ___ off the chill”']]}},
   5:{breed:'Sphynx', fact:'Not truly hairless, just covered in fine peach fuzz. They run warm and go looking for heat, so a sweater is fair.', g:'sudoku', p:PZ.sudokuEasy},
-  6:{breed:'Persian', fact:'One of the oldest breeds around. That much floof takes brushing every single day.', g:'conn', p:{groups:[
-      {name:'Cat noises', words:['PURR','HISS','MEW','CHIRP']},
-      {name:'On the tree', words:['STAR','ANGEL','TINSEL','LIGHTS']},
-      {name:'Snow ___', words:['FLAKE','BALL','MAN','STORM']},
-      {name:'Cat ___', words:['NAP','WALK','FISH','SUIT']}]}},
+  6:{breed:'Persian', fact:'One of the oldest breeds around. That much floof takes brushing every single day.', g:'digits', p:{rounds:[{nums:[2,3,5,7,10,25], target:47}, {nums:[1,4,6,9,15,20], target:210}, {nums:[2,3,5,7,10,25], target:365}]}},
   7:{breed:'Dusty', fact:'A tabby through and through: stripes down her legs, an M on her forehead, and her eyes on that ornament.', g:'queens', p:PZ.queens6},
   8:{breed:'American Shorthair', fact:'Rode ships to North America to keep mice out of the cargo. Very good at the job.', g:'ws', p:PZ.ws},
-  9:{breed:'Ragdoll', fact:'Named for the way many go completely floppy when you pick them up.', g:'wordle', p:{answer:'COCOA'}},
+  9:{breed:'Ragdoll', fact:'Named for the way many go completely floppy when you pick them up.', g:'bee', p:{center:'A', outer:['W','R','E','T','H','S'], goal:15, words:['AREA', 'ARTS', 'EAST', 'EATS', 'ERAS', 'HARE', 'HART', 'HASH', 'HATE', 'HATH', 'HATS', 'HEAR', 'HEAT', 'RARE', 'RASH', 'RATE', 'RATS', 'REAR', 'SASH', 'SEAR', 'SEAS', 'SEAT', 'SHAH', 'STAR', 'SWAT', 'TARE', 'TART', 'TEAR', 'TEAS', 'TEAT', 'THAT', 'THAW', 'TSAR', 'WARE', 'WARS', 'WART', 'WASH', 'WATT', 'WEAR', 'WHAT', 'AWES', 'SAWS', 'ASHES', 'ASSET', 'ASTER', 'AWASH', 'EARTH', 'EASES', 'EATER', 'ERASE', 'HARSH', 'HASTE', 'HATER', 'HATES', 'HEART', 'HEATH', 'HEATS', 'HARES', 'RATES', 'RATER', 'REARS', 'SEATS', 'SHARE', 'SHEAR', 'STARE', 'START', 'STARS', 'STASH', 'STATE', 'STRAW', 'SWATH', 'SWEAR', 'SWEAT', 'TASTE', 'TEARS', 'TEASE', 'THAWS', 'TRASH', 'TREAT', 'TARTS', 'WARES', 'WARTS', 'WASTE', 'WATER', 'WATTS', 'WEARS', 'WHEAT', 'WRATH', 'AWARE', 'AREAS', 'EARTHS', 'ARREST', 'ASSERT', 'ASSETS', 'ATTEST', 'EASTER', 'EATERS', 'ERASER', 'ERASES', 'ESTATE', 'HATERS', 'HATTER', 'HEARSE', 'HEARTH', 'HEARTS', 'HEATER', 'RASHER', 'RATHER', 'REHASH', 'REHEAT', 'RESEAT', 'SHARES', 'SHEARS', 'SHEATH', 'STARES', 'STARTS', 'STATES', 'STRAWS', 'SWATHE', 'SWEARS', 'SWEATS', 'TASTER', 'TASTES', 'TEASER', 'TEASES', 'THRASH', 'THREAT', 'TREATS', 'WASHER', 'WASHES', 'WASTES', 'WATERS', 'WREATH', 'THWART', 'SWEATER', 'WREATHS', 'HEATERS', 'THREATS', 'WASHERS', 'STARTER', 'HEARTHS', 'RESTART', 'ERASERS', 'ARRESTS', 'ASSERTS', 'ESTATES', 'REHEATS', 'RASHERS', 'TEASERS', 'WREATHE', 'THWARTS', 'SWEATERS', 'WREATHES']}},
   10:{breed:'Abyssinian', fact:'Each hair is banded with several colors, which gives the coat its warm, ticked shimmer.', g:'tango', p:PZ.tango},
   11:{breed:'Manx', fact:'From the Isle of Man. Most are born with little or no tail, and their long back legs give them a bunny hop.', g:'zip', p:PZ.zip5},
   12:{breed:'British Shorthair', fact:'Round face, round eyes, round everything. Often called the model for the Cheshire Cat’s grin.', g:'nono', p:{rows:['#......#','##....##','########','#..##..#','########','###..###','########','.######.']}},
-  13:{breed:'Toast', fact:'A black cat in perfect loaf position, which is the only reasonable shape for a cat named Toast.', g:'pin', p:{clues:['Noble','Fraser','Balsam','Douglas','Blue spruce'], accept:['christmas tree','xmas tree','tree','fir','spruce','evergreen','conifer','pine'], answer:'Christmas trees'}},
-  14:{breed:'Devon Rex', fact:'Huge ears, a wavy coat, and a habit of riding on shoulders. Sometimes called the pixie cat.', g:'conn', p:{groups:[
-      {name:'Cat favorites', words:['BOX','YARN','LASER','CATNIP']},
-      {name:'Cookie ___', words:['SHEET','CUTTER','DOUGH','MONSTER']},
-      {name:'Santa’s ___', words:['SLEIGH','ELVES','LIST','WORKSHOP']},
-      {name:'Candy ___', words:['CANE','CORN','CRUSH','STORE']}]}},
+  13:{breed:'Toast', fact:'A black cat in perfect loaf position, which is the only reasonable shape for a cat named Toast.', g:'rare', p:{rounds:[
+      {q:'Name a cat breed.', short:'Cat breed', tiers:{1:'persian|siamese|maine coon|ragdoll|bengal|sphynx|sphinx|british shorthair|scottish fold|russian blue', 2:'abyssinian|american shorthair|birman|burmese|devon rex|cornish rex|exotic shorthair|exotic|himalayan|norwegian forest cat|norwegian forest|siberian|savannah|munchkin|oriental shorthair|oriental|tonkinese', 3:'bombay|manx|turkish van|turkish angora|angora|japanese bobtail|egyptian mau|ocicat|ragamuffin|somali|balinese|chartreux|havana brown|havana|american curl|selkirk rex|snowshoe|toyger|laperm|singapura|korat|nebelung|bobtail', 5:'lykoi|peterbald|kurilian bobtail|khao manee|sokoke|chausie|cymric|burmilla|minuet|napoleon|pixiebob|pixie bob|american wirehair|serengeti|donskoy|ukrainian levkoy|bambino|elf cat|elf|german rex|european shorthair|australian mist|highlander|toybob|thai|york chocolate|aegean|arabian mau|kinkalow|dwelf|lambkin|sam sawet|suphalak|brazilian shorthair|california spangled|mekong bobtail|ojos azules'}},
+      {q:'Name a gift from “The Twelve Days of Christmas.”', short:'Twelve Days gift', tiers:{1:'partridge|partridge in a pear tree|pear tree|five gold rings|gold rings|golden rings|rings', 2:'turtle doves|two turtle doves|doves|french hens|three french hens|hens', 3:'calling birds|four calling birds|colly birds|geese|geese a laying|six geese a laying|swans|swans a swimming|seven swans a swimming|lords|lords a leaping|ten lords a leaping', 5:'maids|maids a milking|eight maids a milking|ladies|ladies dancing|nine ladies dancing|pipers|pipers piping|eleven pipers piping|drummers|drummers drumming|twelve drummers drumming'}}]}},
+  14:{breed:'Devon Rex', fact:'Huge ears, a wavy coat, and a habit of riding on shoulders. Sometimes called the pixie cat.', g:'cross', p:{rows:['GIFT','ODOR','WERE','NAME'], across:{1:'What’s waiting under the tree', 5:'Smell, like a litter box on a bad day', 6:'“We ___ so close!”', 7:'Weasel, Dusty or Toast, for one'}, down:{1:'Something fancy to wear to a holiday party', 2:'“Great gift ___!”', 3:'Shape, or a paper you fill out', 4:'It gets lights, tinsel and a star'}}},
   15:{breed:'Bombay', fact:'Bred to look like a tiny panther, with a glossy black coat and copper-gold eyes.', g:'slider', p:{}},
-  16:{breed:'Turkish Van', fact:'Nicknamed the swimming cat. Its coat feels like cashmere and shrugs off water.', g:'ladder', p:{start:'MICE', end:'DECK', rungs:[['NICE','Where you want to be on Santa’s list'],['NICK','Saint ___'],['NECK','Where the scarf goes']]}},
-  17:{breed:'Japanese Bobtail', fact:'The pom-pom tail is unique to each cat, like a fingerprint. The waving lucky-cat figurine is modeled on this breed.', g:'queens', p:PZ.queens7},
-  18:{breed:'Munchkin', fact:'Short legs from a natural genetic quirk. Still fast, still nosy, still fits in a stocking.', g:'wordle', p:{answer:'FROST'}},
-  19:{breed:'Toyger', fact:'Bred to look like a toy tiger: bold stripes on a bright orange coat.', g:'sudoku', p:PZ.sudokuHard},
-  20:{breed:'American Curl', fact:'Born with straight ears that curl back within the first few days.', g:'zip', p:PZ.zip6},
+  16:{breed:'Turkish Van', fact:'Nicknamed the swimming cat. Its coat feels like cashmere and shrugs off water.', g:'lights', p:{n:5, presses:[6, 12, 18, 3, 21]}},
+  17:{breed:'Japanese Bobtail', fact:'The pom-pom tail is unique to each cat, like a fingerprint. The waving lucky-cat figurine is modeled on this breed.', g:'crypto', p:{text:'A CAT ON YOUR LAP IS THE COZIEST BLANKET ALL WINTER', reveal:['A','T'], seed:17}},
+  18:{breed:'Munchkin', fact:'Short legs from a natural genetic quirk. Still fast, still nosy, still fits in a stocking.', g:'simon', p:{goal:8}},
+  19:{breed:'Toyger', fact:'Bred to look like a toy tiger: bold stripes on a bright orange coat.', g:'catch', p:{goal:15, lives:5}},
+  20:{breed:'American Curl', fact:'Born with straight ears that curl back within the first few days.', g:'odd', p:{rounds:5}},
   21:{breed:'Mankii', fact:'Justin’s very own cat, saved for the very last box. Grey ears, a white blaze down the forehead, a pink nose, and those big eyes. Today is the longest night of the year. It gets lighter from here.', g:'conn', p:{groups:[
       {name:'Coat patterns', words:['TABBY','CALICO','TUXEDO','TORTIE']},
       {name:'Carols start with…', words:['SILENT','JINGLE','DECK','JOY']},
@@ -1852,6 +1941,297 @@ G.slider = (root, P, done, retry, d) => {
       msg.textContent = `Back together in ${moves} moves.`; done();
     }
   });
+};
+
+
+/* ---------------- new games ---------------- */
+G.digits = (root, P, done) => {
+  let r = 0, nums, sel = null, op = null, hist = [], over = false;
+  const OPS = {'+':(a,b) => a + b, '−':(a,b) => a - b, '×':(a,b) => a * b, '÷':(a,b) => (b && a % b === 0) ? a / b : null};
+  function start(){ nums = P.rounds[r].nums.map(v => ({v})); sel = null; op = null; hist = []; draw(); }
+  function draw(msg=''){
+    const R = P.rounds[r];
+    root.innerHTML = `<div class="dg-head"><span class="dg-round">Round ${r + 1} of ${P.rounds.length}</span><span class="dg-target">Target<b>${R.target}</b></span></div>
+      <div class="dg-nums">${nums.map((n, i) => n ? `<button class="dg-n ${sel === i ? 'on' : ''}" data-i="${i}">${n.v}</button>` : `<span class="dg-n gone"></span>`).join('')}</div>
+      <div class="dg-ops">${Object.keys(OPS).map(o => `<button class="dg-op ${op === o ? 'on' : ''}" data-o="${o}" aria-label="${o}">${o}</button>`).join('')}</div>
+      <div class="row-btns"><button class="btn small sk" data-a="undo" ${hist.length ? '' : 'disabled'}>Undo</button><button class="btn small sk1" data-a="reset">Start round over</button></div>
+      <p class="pmsg" aria-live="polite">${msg}</p>`;
+  }
+  root.addEventListener('click', e => {
+    if (over) return;
+    const n = e.target.closest('.dg-n[data-i]'), o = e.target.closest('[data-o]'), a = e.target.closest('[data-a]');
+    if (a){ if (a.dataset.a === 'undo' && hist.length){ nums = hist.pop(); sel = null; op = null; draw(); } else if (a.dataset.a === 'reset') start(); return; }
+    if (o){ if (sel === null){ draw('Pick a number first.'); return; } op = op === o.dataset.o ? null : o.dataset.o; draw(); return; }
+    if (!n) return;
+    const i = +n.dataset.i;
+    if (sel === null || op === null){ sel = sel === i ? null : i; op = null; draw(); return; }
+    if (i === sel){ sel = null; op = null; draw(); return; }
+    const v = OPS[op](nums[sel].v, nums[i].v);
+    if (v === null){ draw('That doesn’t divide evenly.'); return; }
+    if (v < 0){ draw('No negative numbers. Try it the other way around.'); return; }
+    hist.push(nums.map(x => x && {v:x.v})); nums[i] = {v}; nums[sel] = null; sel = i; op = null;
+    if (v === P.rounds[r].target){
+      if (r === P.rounds.length - 1){ over = true; draw(`${v}! All three targets hit.`); done(); }
+      else { over = true; draw(`${v}! On to round ${r + 2}.`); setTimeout(() => { over = false; r++; start(); }, 1100); }
+      return;
+    }
+    draw();
+  });
+  start();
+};
+
+G.bee = (root, P, done) => {
+  let outer = [...P.outer], cur = '', found = [], over = false;
+  const valid = new Set(P.words);
+  function draw(msg=''){
+    root.innerHTML = `<p class="bee-word" aria-live="polite">${cur ? [...cur].map(c => `<span class="${c === P.center ? 'c' : ''}">${c}</span>`).join('') : '<span class="ph">tap the letters</span>'}</p>
+      <div class="hive">${[P.center, ...outer].map((L, i) => `<button class="cellx ${i ? '' : 'mid'}" style="--i:${i}" data-l="${L}">${L}</button>`).join('')}</div>
+      <div class="row-btns"><button class="btn small sk" data-a="del">Delete</button><button class="btn small sk1" data-a="mix">Shuffle</button><button class="btn small primary sk2" data-a="ok">Enter</button></div>
+      <p class="pmsg">${msg}</p><p class="bee-count">${found.length} of ${P.goal} words</p>
+      <div class="bee-found">${found.slice().sort().map(w => `<span>${w.toLowerCase()}</span>`).join('')}</div>`;
+  }
+  function submit(){
+    const w = cur; cur = '';
+    if (w.length < 4) return draw('Too short. Words need 4 or more letters.');
+    if (!w.includes(P.center)) return draw(`Every word needs the middle letter, ${P.center}.`);
+    if (found.includes(w)) return draw('Already found that one!');
+    if (!valid.has(w)) return draw('Not in our word list.');
+    found.push(w);
+    const pan = new Set(w).size === 7;
+    if (!over && (found.length >= P.goal || pan)){ over = true; draw(pan ? `${w} uses all seven letters!` : 'Fifteen words. Busy bee!'); done(); return; }
+    draw(pan ? 'That one uses every letter!' : ['Nice!', 'Good one!', 'Purrfect!', 'Ooh, yes.'][found.length % 4]);
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-l]'); if (b){ if (cur.length < 14) cur += b.dataset.l; draw(); return; }
+    const a = e.target.closest('[data-a]'); if (!a) return;
+    if (a.dataset.a === 'del'){ cur = cur.slice(0, -1); draw(); }
+    if (a.dataset.a === 'mix'){ outer = shuffle(outer); draw(); }
+    if (a.dataset.a === 'ok') submit();
+  });
+  setKeys(e => {
+    if (e.key === 'Enter'){ e.preventDefault(); submit(); }
+    else if (e.key === 'Backspace'){ cur = cur.slice(0, -1); draw(); }
+    else if (/^[a-z]$/i.test(e.key)){ const L = e.key.toUpperCase(); if (L === P.center || outer.includes(L)){ cur += L; draw(); } }
+  });
+  draw();
+};
+
+G.rare = (root, P, done, retry) => {
+  let r = 0, tries = 0, total = 0; const results = [];
+  const norm = s => s.toLowerCase().replace(/[^a-z]/g, '');
+  const rounds = P.rounds.map(R => ({...R, answers: Object.entries(R.tiers).flatMap(([pts, list]) => list.split('|').map(n => ({n, k: norm(n), p: +pts})))}));
+  const label = p => p >= 5 ? 'One in a krillion!' : p >= 3 ? 'Rare' : p >= 2 ? 'Uncommon' : 'Very common';
+  function draw(msg=''){
+    const R = rounds[r];
+    root.innerHTML = `${R ? `<div class="rare-q"><span>Round ${r + 1} of ${rounds.length}</span><b>${R.q}</b></div>
+      <form class="guess" autocomplete="off"><label class="vh" for="rareIn">Your answer</label><input id="rareIn" class="sm0" placeholder="Your rarest answer" enterkeyhint="go" autocapitalize="none" spellcheck="false"><button class="btn primary sm1">Go</button></form>
+      <p class="rare-tries">${3 - tries} ${3 - tries === 1 ? 'try' : 'tries'} left</p>` : ''}
+      <p class="pmsg" aria-live="polite">${msg}</p>
+      <div class="rare-res">${results.map((x, i) => `<div class="rare-row ${sm(i)}"><span>${x.q}</span><b>${x.ans}</b><i>${x.lab}${x.pts ? ` · ${x.pts} pt${x.pts > 1 ? 's' : ''}` : ''}</i></div>`).join('')}</div>
+      ${!R ? `<p class="rare-total">Score <b>${total}</b> of ${rounds.length * 5}</p>` : ''}
+      ${!R && !total ? `<div class="row-btns"><button class="btn small sk" data-retry>Try again</button></div>` : ''}`;
+    const f = root.querySelector('form');
+    if (f) f.addEventListener('submit', ev => { ev.preventDefault(); guess(root.querySelector('#rareIn').value); });
+  }
+  function guess(v){
+    const R = rounds[r], g = norm(v); if (!g) return;
+    const hit = R.answers.find(a => a.k === g);
+    if (hit){
+      const nice = hit.n.replace(/\b\w/g, c => c.toUpperCase());
+      results.push({q: R.short, ans: nice, pts: hit.p, lab: label(hit.p)}); total += hit.p;
+      next(`${nice}: ${label(hit.p).toLowerCase().replace('!', '')}, worth ${hit.p} point${hit.p > 1 ? 's' : ''}.`);
+    } else {
+      tries++;
+      if (tries >= 3){ const rare = R.answers.find(a => a.p >= 5); results.push({q: R.short, ans: '—', pts: 0, lab: 'No answer'}); next(`Out of tries. A rare one would have been ${rare.n.replace(/\b\w/g, c => c.toUpperCase())}.`); }
+      else draw('Not on our list. Try another.');
+    }
+  }
+  function next(msg){ r++; tries = 0; draw(msg); if (r >= rounds.length && total > 0) done(); }
+  root.addEventListener('click', e => { if (e.target.closest('[data-retry]')) retry(); });
+  draw();
+};
+
+G.cross = (root, P, done) => {
+  const sol = P.rows.join(''), g = Array(16).fill(''); let sel = 0, dir = 'a', over = false, checked = false;
+  const num = {0:1, 1:2, 2:3, 3:4, 4:5, 8:6, 12:7};
+  const wordCells = (i, d) => d === 'a' ? [0,1,2,3].map(c => Math.floor(i/4)*4 + c) : [0,1,2,3].map(rw => rw*4 + i%4);
+  const clueFor = (i, d) => d === 'a' ? [num[Math.floor(i/4)*4], P.across[num[Math.floor(i/4)*4]]] : [num[i%4], P.down[num[i%4]]];
+  function draw(msg=''){
+    const wc = new Set(wordCells(sel, dir)), [n, c] = clueFor(sel, dir);
+    root.innerHTML = `<div class="xw">${g.map((L, i) => `<button class="${i === sel ? 'sel' : wc.has(i) ? 'word' : ''} ${checked && L && L !== sol[i] ? 'bad' : ''} ${over ? 'ok' : ''}" data-i="${i}" aria-label="Square ${i+1}${L ? ', ' + L : ''}">${num[i] ? `<small>${num[i]}</small>` : ''}${L}</button>`).join('')}</div>
+      <p class="xw-clue"><b>${n}${dir === 'a' ? 'A' : 'D'}</b>${c}</p>
+      <div class="kb"></div>
+      <p class="pmsg" aria-live="polite">${msg}</p>
+      <div class="xw-list"><div><h4>Across</h4>${Object.entries(P.across).map(([k, v]) => `<p><b>${k}</b> ${v}</p>`).join('')}</div><div><h4>Down</h4>${Object.entries(P.down).map(([k, v]) => `<p><b>${k}</b> ${v}</p>`).join('')}</div></div>`;
+    root.querySelector('.kb').innerHTML = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM<'].map(row => `<div class="kb-row">${[...row].map((k, i) => k === '<' ? `<button class="key wide ${sm(i)}" data-k="del" aria-label="Delete letter">⌫</button>` : `<button class="key ${sm(i)}" data-k="${k}">${k}</button>`).join('')}</div>`).join('');
+  }
+  function type(k){
+    if (over) return; checked = false;
+    const cells = wordCells(sel, dir), pos = cells.indexOf(sel);
+    if (k === 'del'){ if (g[sel]) g[sel] = ''; else if (pos > 0){ sel = cells[pos - 1]; g[sel] = ''; } draw(); return; }
+    g[sel] = k;
+    if (pos < 3) sel = cells[pos + 1];
+    else {   /* end of a word: hop to the next word that still has a gap */
+      const starts = dir === 'a' ? [0, 4, 8, 12] : [0, 1, 2, 3], me = starts.indexOf(cells[0]);
+      for (let t = 1; t <= 4; t++){ const w = wordCells(starts[(me + t) % 4], dir), gap = w.find(x => !g[x]); if (gap !== undefined){ sel = gap; break; } }
+    }
+    if (g.every(x => x)){
+      if (g.join('') === sol){ over = true; draw('Solved!'); done(); return; }
+      checked = true; draw('Not quite. The red letters need another look.'); return;
+    }
+    draw();
+  }
+  root.addEventListener('click', e => {
+    const c = e.target.closest('.xw [data-i]'); if (c){ const i = +c.dataset.i; if (i === sel) dir = dir === 'a' ? 'd' : 'a'; else sel = i; draw(); return; }
+    const k = e.target.closest('[data-k]'); if (k) type(k.dataset.k);
+  });
+  setKeys(e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'Backspace') type('del'); else if (/^[a-z]$/i.test(e.key)) type(e.key.toUpperCase());
+    else if (e.key.startsWith('Arrow')){ e.preventDefault(); const m = {ArrowUp:-4, ArrowDown:4, ArrowLeft:-1, ArrowRight:1}[e.key]; sel = (sel + m + 16) % 16; dir = Math.abs(m) === 4 ? 'd' : 'a'; draw(); } });
+  draw();
+};
+
+G.lights = (root, P, done, retry) => {
+  const n = P.n, on = Array(n*n).fill(true); let moves = 0, over = false;
+  const flip = i => { const r = Math.floor(i/n), c = i%n; [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < n && cc >= 0 && cc < n) on[rr*n + cc] = !on[rr*n + cc]; }); };
+  P.presses.forEach(flip);
+  const cols = [C.berry, C.gold, C.pine, C.sky, '#e07a8c'];
+  const bulb = (i, lit) => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 5h6v6h-6z" fill="${C.ink}"/><g filter="url(#wobS)"><path d="M20 11c-7 0-10 6-10 12s5 13 10 13 10-7 10-13-3-12-10-12z" fill="${lit ? cols[i % 5] : '#ebe6dc'}" stroke="${C.ink}" stroke-width="2"/>${lit ? '<path d="M15 18q1-3 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>' : ''}</g></svg>`;
+  function draw(msg=''){
+    root.innerHTML = `<div class="lt-wire">${on.map((l, i) => `<button class="lt-b ${l ? 'on' : ''}" style="--glow:${cols[i % 5]}" data-i="${i}" aria-label="Bulb ${i+1}, ${l ? 'lit' : 'off'}">${bulb(i, l)}</button>`).join('')}</div>
+      <p class="pmsg" aria-live="polite">${msg || `Moves: ${moves}`}</p><div class="row-btns"><button class="btn small sk" data-retry>Start over</button></div>`;
+  }
+  root.addEventListener('click', e => {
+    if (e.target.closest('[data-retry]')){ retry(); return; }
+    const b = e.target.closest('[data-i]'); if (!b || over) return;
+    flip(+b.dataset.i); moves++;
+    if (on.every(x => x)){ over = true; draw(`All lit in ${moves} moves!`); done(); return; }
+    draw();
+  });
+  draw();
+};
+
+G.crypto = (root, P, done) => {
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', rnd = mulberry(P.seed);
+  let perm; do { perm = shuffle([...A], rnd); } while (perm.some((c, i) => c === A[i]));
+  const enc = {}; [...A].forEach((c, i) => enc[c] = perm[i]);
+  const guess = {}; P.reveal.forEach(c => guess[enc[c]] = c);
+  const fixed = new Set(P.reveal.map(c => enc[c]));
+  let sel = null, over = false;
+  const words = P.text.split(' ');
+  function draw(msg=''){
+    root.innerHTML = `<div class="cg">${words.map(w => `<div class="cg-word">${[...w].map(c => { const x = enc[c]; return `<button class="cg-l ${sel === x ? 'sel' : ''} ${fixed.has(x) ? 'fixed' : ''}" data-x="${x}" aria-label="Code letter ${x}${guess[x] ? ', guessed ' + guess[x] : ''}"><b>${guess[x] || ''}</b><i>${x}</i></button>`; }).join('')}</div>`).join('')}</div>
+      <div class="kb" style="margin-top:18px"></div><p class="pmsg" aria-live="polite">${msg}</p>`;
+    root.querySelector('.kb').innerHTML = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM<'].map(row => `<div class="kb-row">${[...row].map((k, i) => k === '<' ? `<button class="key wide ${sm(i)}" data-k="del" aria-label="Clear letter">⌫</button>` : `<button class="key ${sm(i)}" data-k="${k}">${k}</button>`).join('')}</div>`).join('');
+  }
+  function type(k){
+    if (over) return;
+    if (!sel){ draw('Tap a letter in the message first.'); return; }
+    if (fixed.has(sel)) return;
+    if (k === 'del') delete guess[sel];
+    else { for (const x in guess) if (guess[x] === k && !fixed.has(x)) delete guess[x]; guess[sel] = k; }
+    const codes = [...new Set([...P.text.replace(/ /g, '')].map(c => enc[c]))];
+    const nextOpen = codes.find(x => !guess[x]);
+    if (codes.every(x => guess[x] === Object.keys(enc).find(p => enc[p] === x))){ over = true; sel = null; draw('Code cracked!'); done(); return; }
+    if (k !== 'del' && nextOpen) sel = nextOpen;
+    draw(codes.every(x => guess[x]) ? 'Every letter is filled in, but something’s off.' : '');
+  }
+  root.addEventListener('click', e => {
+    const l = e.target.closest('[data-x]'); if (l){ if (!over){ sel = l.dataset.x; draw(); } return; }
+    const k = e.target.closest('[data-k]'); if (k) type(k.dataset.k);
+  });
+  setKeys(e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'Backspace') type('del'); else if (/^[a-z]$/i.test(e.key)) type(e.key.toUpperCase()); });
+  draw('Tap a letter in the message to start.');
+};
+
+G.simon = (root, P, done) => {
+  const cols = [C.berry, C.pine, C.gold, C.sky], freqs = [523, 659, 784, 1047];
+  let seq = [], at = 0, busy = false, ac = null, over = false;
+  root.innerHTML = `<div class="sm-pad">${cols.map((c, i) => `<button class="sm-b" style="--bc:${c}" data-b="${i}" aria-label="Bell ${i+1}" disabled>${icon('bell')}</button>`).join('')}</div>
+    <p class="sm-info" aria-live="polite">Press start, then copy the bells.</p><div class="row-btns"><button class="btn primary sk" data-a="go">Start</button></div>`;
+  const btns = [...root.querySelectorAll('.sm-b')], info = root.querySelector('.sm-info'), go = root.querySelector('[data-a="go"]');
+  const tone = i => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), gn = ac.createGain(); o.type = 'triangle'; o.frequency.value = freqs[i]; gn.gain.setValueAtTime(.18, ac.currentTime); gn.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .45); o.connect(gn).connect(ac.destination); o.start(); o.stop(ac.currentTime + .46); } catch (e) {} };
+  const flash = (i, ms) => new Promise(res => { btns[i].classList.add('lit'); tone(i); setTimeout(() => { btns[i].classList.remove('lit'); setTimeout(res, 140); }, ms); });
+  async function play(){
+    busy = true; btns.forEach(b => b.disabled = true); info.textContent = `Watch… (${seq.length} of ${P.goal})`;
+    await new Promise(r => setTimeout(r, 500));
+    for (const i of seq) await flash(i, Math.max(260, 480 - seq.length * 22));
+    busy = false; at = 0; btns.forEach(b => b.disabled = false); info.textContent = `Your turn: ${seq.length} bell${seq.length > 1 ? 's' : ''}`;
+  }
+  go.addEventListener('click', () => { seq = [Math.floor(Math.random() * 4)]; go.hidden = true; play(); });
+  root.querySelector('.sm-pad').addEventListener('click', e => {
+    const b = e.target.closest('[data-b]'); if (!b || busy || over || !seq.length) return;
+    const i = +b.dataset.b; flash(i, 180);
+    if (i !== seq[at]){ btns.forEach(x => x.disabled = true); info.textContent = `Oops! You got to ${seq.length - 1}. Try again?`; go.textContent = 'Play again'; go.hidden = false; seq = []; return; }
+    at++;
+    if (at === seq.length){
+      if (seq.length >= P.goal){ over = true; btns.forEach(x => x.disabled = true); info.textContent = `${P.goal} in a row. Jingle all the way!`; done(); return; }
+      seq.push(Math.floor(Math.random() * 4)); setTimeout(play, 450);
+    }
+  });
+};
+
+G.catch = (root, P, done) => {
+  root.innerHTML = `<div class="fc-hud"><span>Fish: <b class="fc-got">0</b> / ${P.goal}</span><span>Lives: <b class="fc-lives">${P.lives}</b></span></div>
+    <div class="fc"><div class="fc-cat">${icon('cat')}</div><div class="fc-start"><button class="btn primary sk">Start</button></div></div><p class="pmsg" aria-live="polite">Drag anywhere in the box to move the cat.</p>`;
+  const area = root.querySelector('.fc'), cat = root.querySelector('.fc-cat'), start = root.querySelector('.fc-start'), msg = root.querySelector('.pmsg');
+  const gotEl = root.querySelector('.fc-got'), livesEl = root.querySelector('.fc-lives');
+  const coal = `<svg viewBox="0 0 40 40"><g filter="url(#wobS)"><path d="M9 22c0-8 6-12 12-12 7 0 11 5 11 11 0 7-6 10-12 10S9 28 9 22z" fill="#3a3a46" stroke="${C.ink}" stroke-width="2"/></g></svg>`;
+  let W = 0, H = 0, cx = 0, items = [], got = 0, lives = P.lives, running = false, last = 0, spawnIn = 0, over = false;
+  const place = () => { cat.style.transform = `translate3d(${cx - 33}px,0,0)`; };
+  function begin(){ W = area.clientWidth; H = area.clientHeight; cx = W / 2; place(); items.forEach(it => it.el.remove()); items = []; got = 0; lives = P.lives; gotEl.textContent = 0; livesEl.textContent = lives; spawnIn = 300; running = true; last = performance.now(); start.hidden = true; msg.textContent = ''; requestAnimationFrame(step); }
+  function end(won){ running = false; if (won){ over = true; msg.textContent = `${got} fish! That’s one full kitty.`; done(); } else { start.hidden = false; start.querySelector('button').textContent = 'Try again'; msg.textContent = `Out of lives with ${got} fish. One more go?`; } }
+  function step(now){
+    if (!running || !document.body.contains(root)) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now; spawnIn -= dt * 1000;
+    if (spawnIn <= 0){
+      const isCoal = Math.random() < .27, el = document.createElement('div'); el.className = 'fc-item'; el.innerHTML = isCoal ? coal : icon('fish');
+      area.appendChild(el); items.push({el, x: 22 + Math.random() * (W - 44), y: -36, v: 120 + got * 7 + Math.random() * 50, coal: isCoal});
+      spawnIn = Math.max(420, 900 - got * 28);
+    }
+    for (const it of items.slice()){
+      it.y += it.v * dt; it.el.style.transform = `translate3d(${it.x - 18}px,${it.y}px,0)`;
+      const hit = it.y > H - 74 && it.y < H - 30 && Math.abs(it.x - cx) < 40;
+      if (hit || it.y > H){
+        it.el.remove(); items.splice(items.indexOf(it), 1);
+        if (hit && !it.coal){ got++; gotEl.textContent = got; cat.animate([{transform: `translate3d(${cx - 33}px,0,0) scale(1.15)`}, {transform: `translate3d(${cx - 33}px,0,0)`}], {duration: 180}); if (got >= P.goal){ end(true); return; } }
+        else if ((hit && it.coal) || (!hit && !it.coal)){ lives--; livesEl.textContent = lives; if (lives <= 0){ end(false); return; } }
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  const move = e => { if (!running) return; const r = area.getBoundingClientRect(); cx = Math.max(30, Math.min(W - 30, e.clientX - r.left)); place(); };
+  area.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; cap(area, e); move(e); });
+  area.addEventListener('pointermove', move);
+  start.querySelector('button').addEventListener('click', () => { if (!over) begin(); });
+  setKeys(e => { if (!running) return; if (e.key === 'ArrowLeft'){ cx = Math.max(30, cx - 26); place(); } if (e.key === 'ArrowRight'){ cx = Math.min(W - 30, cx + 26); place(); } });
+  W = area.clientWidth; cx = W / 2; place();
+};
+
+G.odd = (root, P, done) => {
+  const sizes = [3, 4, 4, 5, 6];
+  const base = {fill:'#c9ccd8', eyes:'open', fold:false, whisk:3, mouth:'w'};
+  const tweaks = [{fill:'#e8b47a'}, {eyes:'shut'}, {fold:true}, {whisk:2}, {mouth:'o'}];
+  const kitty = o => {
+    const head = o.fold ? 'M7 22C7 31 13 35 20 35S33 31 33 22c0-4-1-6-2-8l-1-9-7 6c-2-.5-4-.5-6 0Q12 8 9 13c-1 2-2 5-2 9z' : 'M7 22C7 31 13 35 20 35S33 31 33 22c0-4-1-6-2-8l-1-9-7 6c-2-.5-4-.5-6 0l-7-6-1 9c-1 2-2 4-2 8z';
+    const eyes = o.eyes === 'open' ? `<circle cx="15" cy="21" r="1.9" fill="${C.ink}"/><circle cx="25" cy="21" r="1.9" fill="${C.ink}"/>` : `<path d="M12.5 21q2.5 2 5 0M22.5 21q2.5 2 5 0" stroke="${C.ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    const w = o.whisk === 3 ? 'M10 25h-6M10 27l-6 2M10 23l-6-2M30 25h6M30 27l6 2M30 23l6-2' : 'M10 25h-6M10 27l-6 2M30 25h6M30 27l6 2';
+    const mouth = o.mouth === 'w' ? 'M17.5 27q1.25 1.5 2.5 0q1.25 1.5 2.5 0' : 'M20 28.5m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0';
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${head}" fill="${o.fill}" stroke="${C.ink}" stroke-width="2" stroke-linejoin="round"/>${eyes}<path d="M18.6 24.5h2.8L20 26z" fill="${C.ink}"/><path d="${mouth}" stroke="${C.ink}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="${w}" stroke="${C.ink}" stroke-width="1" stroke-linecap="round"/></svg>`;
+  };
+  let r = 0, oddAt = 0, over = false;
+  function draw(msg=''){
+    const n = sizes[r]; oddAt = Math.floor(Math.random() * n * n);
+    const a = kitty(base), b = kitty({...base, ...tweaks[r]});
+    root.innerHTML = `<p class="oc-info">Round ${r + 1} of ${P.rounds}</p><div class="oc-grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length: n*n}, (_, i) => `<button class="oc-c" data-i="${i}" aria-label="Cat ${i+1}">${i === oddAt ? b : a}</button>`).join('')}</div><p class="pmsg" aria-live="polite">${msg}</p>`;
+  }
+  root.addEventListener('click', e => {
+    const c = e.target.closest('[data-i]'); if (!c || over) return;
+    if (+c.dataset.i !== oddAt){ c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); root.querySelector('.pmsg').textContent = 'That one looks normal. Keep looking!'; return; }
+    c.classList.add('found');
+    if (r === P.rounds - 1){ over = true; root.querySelector('.pmsg').textContent = 'Found every odd cat out!'; done(); return; }
+    over = true; setTimeout(() => { over = false; r++; draw(['Got it!', 'Sharp eyes!', 'Nice spotting!', 'Almost there!'][r - 1] || ''); }, 650);
+  });
+  draw();
 };
 
 /* ---------------- reminders + widget ---------------- */
