@@ -1051,8 +1051,8 @@ async function startSync(){
   } catch (e) { setSaveNote('device'); }
 }
 const now = () => new Date();
-/* Each box unlocks at 12:00 AM Pacific time (PST, UTC-8, all of December) on its date. */
-const unlockAt = d => new Date(`${YEAR}-12-${String(d).padStart(2, '0')}T00:00:00-08:00`);
+/* Each box unlocks at 12:00 AM Eastern time (EST, UTC-5, all of December) on its date. */
+const unlockAt = d => new Date(`${YEAR}-12-${String(d).padStart(2, '0')}T00:00:00-05:00`);
 const isUnlocked = d => now() >= unlockAt(d);
 const isToday = d => { const n = now(); return n.getFullYear() === YEAR && n.getMonth() === 11 && n.getDate() === d; };
 const sleepsTo = d => Math.max(1, Math.ceil((unlockAt(d) - now()) / 864e5));
