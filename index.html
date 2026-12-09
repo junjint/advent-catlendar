@@ -214,6 +214,10 @@ h1 .dash{color:var(--berry)}
 .bubble{position:absolute;z-index:1000;transform:translate(-50%,-100%);background:var(--paper);border:2.2px solid var(--ink);padding:8px 14px 10px;text-align:center;min-width:150px;box-shadow:3px 4px 0 rgba(34,38,59,.14);animation:pop .2s}
 .bubble::after{content:"";position:absolute;left:var(--tail,50%);bottom:-9px;width:14px;height:14px;margin-left:-7px;background:var(--paper);border-right:2.2px solid var(--ink);border-bottom:2.2px solid var(--ink);transform:rotate(45deg)}
 .bubble b{display:block;font-family:var(--display);font-size:32px;line-height:1;font-weight:400}
+.pet-goal{color:var(--berry)!important;margin:0 0 4px!important}
+.pet-bar{display:block;height:7px;border:1.6px solid var(--ink);border-radius:5px;margin:0 2px 8px!important;overflow:hidden;background:var(--paper-2)}
+.pet-bar i{display:block;height:100%;background:var(--berry)}
+.bub-btns{display:flex!important;gap:6px;justify-content:center;margin:0!important}
 .bubble span{display:block;font-size:12.5px;color:var(--ink-soft);margin:3px 0 8px}
 .world .empty{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:78%;text-align:center;color:var(--ink-soft);font-size:15px;margin:0}
 .hint{text-align:center;font-size:13.5px;color:var(--ink-soft);margin:10px 0 0}
@@ -955,6 +959,37 @@ const PROPS = {
       + piece(circ(150,30,3.6), null, '', 1, {w:1.8}) + piece(circ(157,31,3.2), null, '', 1, {w:1.8}) + piece(circ(153,36,3.2), null, '', 1, {w:1.8});
   }
 };
+
+/* ---------------- costumes: each cat unlocks one at 100 pets ---------------- */
+const PET_GOAL = 100;
+const heartAt = (x, y, r) => `M ${x},${y+r*.6} C ${x-r},${y} ${x-r*1.1},${y-r*.9} ${x-r*.55},${y-r*.9} C ${x-r*.2},${y-r*.9} ${x},${y-r*.7} ${x},${y-r*.5} C ${x},${y-r*.7} ${x+r*.2},${y-r*.9} ${x+r*.55},${y-r*.9} C ${x+r*1.1},${y-r*.9} ${x+r},${y} ${x},${y+r*.6} Z`;
+const ACC = {
+  flowercrown:['a flower crown', (T, s) => strokes('M -30,-22 Q 0,-38 30,-22', C.pine, 2.6, T, s) + [[-25,-25,'#e07a8c'],[-13,-31,'#f2d16b'],[0,-33,'#e07a8c'],[13,-31,'#b7a6d9'],[25,-25,'#f2d16b']].map(([x,y,c]) => piece(circ(x,y,5.5), c, T, s, {w:2, op:.85}) + dots([[x,y]], C.ink, 1.4, T)).join('')],
+  shades:['cool shades', (T, s) => piece('M -25,-7 L -5,-7 L -7,3 Q -15,7 -23,3 Z', null, T, s, {base:C.ink}) + piece('M 25,-7 L 5,-7 L 7,3 Q 15,7 23,3 Z', null, T, s, {base:C.ink}) + strokes('M -5,-5 Q 0,-8 5,-5 M -25,-6 L -38,-9 M 25,-6 L 38,-9', C.ink, 2.4, T, s) + strokes('M -20,-4 L -15,-4 M 10,-4 L 15,-4', C.paper, 1.8, T, s)],
+  tiara:['a sparkly tiara', (T, s) => piece('M -18,-27 L -14,-39 L -7,-31 L 0,-43 L 7,-31 L 14,-39 L 18,-27 Q 0,-31 -18,-27 Z', '#d9dde8', T, s) + dots([[0,-37],[-13,-33],[13,-33]], C.berry, 2.4, T) + dots([[0,-45]], C.sky, 2.6, T)],
+  chef:['a chef’s hat', (T, s) => piece('M -20,-24 L -20,-34 C -34,-38 -30,-60 -14,-54 C -10,-68 10,-68 14,-54 C 30,-60 34,-38 20,-34 L 20,-24 Q 0,-28 -20,-24 Z', null, T, s, {lines:'M -10,-26 L -10,-34 M 0,-27 L 0,-35 M 10,-26 L 10,-34'})],
+  headphones:['headphones', (T, s) => tube('M -38,-2 C -40,-58 40,-58 38,-2', C.sky, 7, T, s) + piece(ell(-40,2,8,12), C.sky, T, s) + piece(ell(40,2,8,12), C.sky, T, s) + strokes('M 46,-6 q 4,-4 8,0 M 50,-14 q 5,-5 10,0', C.ink, 1.8, T, s)],
+  fancy:['a monocle and mustache', (T, s) => strokes(circ(15,-1,9.5) + ' M 24,3 Q 32,18 24,30', C.gold, 2.4, T, s) + piece('M 0,11 C -6,7 -16,8 -21,15 C -14,12 -7,16 0,13 C 7,16 14,12 21,15 C 16,8 6,7 0,11 Z', null, T, s, {base:C.ink})],
+  cowboy:['a cowboy hat', (T, s) => piece('M -22,-27 C -24,-46 -16,-55 -6,-49 Q 0,-45 6,-49 C 16,-55 24,-46 22,-27 Q 0,-31 -22,-27 Z', '#c9965f', T, s) + piece('M -44,-22 C -32,-15 32,-15 44,-22 C 46,-29 37,-31 31,-26 C 18,-30 -18,-30 -31,-26 C -37,-31 -46,-29 -44,-22 Z', '#b88552', T, s) + strokes('M -21,-31 Q 0,-35 21,-31', C.berry, 3.4, T, s)],
+  nightcap:['a sleepy nightcap', (T, s) => piece('M -26,-24 C -20,-52 12,-64 42,-52 C 48,-49 47,-43 41,-42 C 22,-46 14,-40 24,-24 Q 0,-30 -26,-24 Z', C.sky, T, s) + piece(circ(45,-43,6), null, T, s, {lines:'M 42,-45 l 2,2'}) + dots([[-6,-40],[8,-48],[-14,-32],[22,-40]], '#f2d16b', 1.8, T)],
+  halo:['a halo', (T, s) => strokes('M -19,-49 a 19,5.5 0 1,0 38,0 a 19,5.5 0 1,0 -38,0', C.ink, 6, T, s) + strokes('M -19,-49 a 19,5.5 0 1,0 38,0 a 19,5.5 0 1,0 -38,0', '#f2d16b', 3, T, s)],
+  wizard:['a wizard hat', (T, s) => piece('M -24,-25 L 8,-84 L 26,-25 Q 0,-31 -24,-25 Z', '#6c4270', T, s) + piece('M -36,-22 Q 0,-34 36,-22 Q 0,-16 -36,-22 Z', '#6c4270', T, s) + piece(starPath(2,-50,6,2.6), C.gold, T, s, {w:1.6}) + piece(starPath(12,-36,4.5,2), C.gold, T, s, {w:1.6}) + dots([[-6,-36],[6,-64]], '#f2d16b', 1.6, T)],
+  tophat:['a top hat', (T, s) => piece('M -16,-27 L -18,-63 Q 0,-67 18,-63 L 16,-27 Q 0,-30 -16,-27 Z', null, T, s, {base:C.ink}) + piece('M -30,-26 Q 0,-33 30,-26 L 30,-21 Q 0,-28 -30,-21 Z', null, T, s, {base:C.ink}) + strokes('M -16,-34 Q 0,-37 16,-34', C.berry, 4.4, T, s)],
+  heartglasses:['heart glasses', (T, s) => piece(heartAt(-15,-1,11), null, T, s, {base:'#f4a7b5'}) + piece(heartAt(15,-1,11), null, T, s, {base:'#f4a7b5'}) + strokes('M -5,-6 Q 0,-9 5,-6 M -25,-5 L -38,-9 M 25,-5 L 38,-9', C.ink, 2.2, T, s) + strokes('M -19,-6 l 3,-1 M 11,-6 l 3,-1', C.paper, 1.8, T, s)],
+  bowtie:['a dapper bow tie', (T, s) => piece('M 0,36 L -13,29 L -13,43 Z', C.berry, T, s) + piece('M 0,36 L 13,29 L 13,43 Z', C.berry, T, s) + piece(circ(0,36,3.4), C.berry, T, s) + dots([[-8,33],[-8,39],[8,33],[8,39]], C.paper, 1.3, T)],
+  bandana:['a bandana', (T, s) => piece('M -30,26 Q 0,40 30,26 L 2,54 Z', C.berry, T, s) + dots([[-12,34],[0,38],[12,34],[2,46],[-4,42],[8,42]], C.paper, 1.6, T)],
+  antlers:['reindeer antlers', (T, s) => strokes('M -14,-27 C -18,-42 -24,-50 -30,-59 M -21,-42 L -33,-43 M -26,-51 L -21,-61 M 14,-27 C 18,-42 24,-50 30,-59 M 21,-42 L 33,-43 M 26,-51 L 21,-61', C.ink, 6.4, T, s) + strokes('M -14,-27 C -18,-42 -24,-50 -30,-59 M -21,-42 L -33,-43 M -26,-51 L -21,-61 M 14,-27 C 18,-42 24,-50 30,-59 M 21,-42 L 33,-43 M 26,-51 L 21,-61', '#a5734d', 3.6, T, s) + piece(circ(0,8,4.6), null, T, s, {base:C.berry})],
+  party:['a party hat', (T, s) => piece('M -13,-27 L 6,-72 L 22,-24 Q 4,-30 -13,-27 Z', C.sky, T, s, {lines:'M -6,-38 L 16,-36 M 0,-52 L 12,-51'}) + piece(circ(6,-74,5), C.gold, T, s)],
+  flower:['a flower behind the ear', (T, s) => [0,72,144,216,288].map(a => { const r = a*Math.PI/180; return piece(circ(f1(26+6*Math.cos(r)), f1(-26+6*Math.sin(r)), 4.8), '#f2a7c0', T, s, {w:1.8, op:.9}); }).join('') + piece(circ(26,-26,3.6), C.gold, T, s, {w:1.8})],
+  propeller:['a propeller cap', (T, s) => piece('M -26,-24 C -26,-50 26,-50 26,-24 Z', '#e7b54e', T, s, {lines:'M -9,-25 C -8,-38 -4,-44 0,-46 M 9,-25 C 8,-38 4,-44 0,-46'}) + strokes('M 0,-46 L 0,-54', C.ink, 2.4, T, s) + piece(ell(-11,-56,11,3.4), C.berry, T, s, {w:2}) + piece(ell(11,-56,11,3.4), C.sky, T, s, {w:2})],
+  eyepatch:['a pirate eyepatch', (T, s) => strokes('M -38,-15 L 38,-7', C.ink, 2.2, T, s) + piece(ell(-15,-1,9.5,8.5), null, T, s, {base:C.ink}) + strokes('M -20,-4 l 3,-2', '#555', 1.6, T, s)],
+  beret:['an artist’s beret', (T, s) => piece('M -32,-25 C -35,-45 20,-51 34,-35 C 37,-29 30,-24 22,-25 Q -6,-30 -32,-25 Z', C.berry, T, s) + strokes('M 2,-47 L 4,-53', C.ink, 2.6, T, s)],
+  crown:['a golden crown', (T, s) => piece('M -20,-27 L -23,-51 L -11,-39 L 0,-55 L 11,-39 L 23,-51 L 20,-27 Q 0,-31 -20,-27 Z', C.gold, T, s) + dots([[0,-33],[-12,-32],[12,-32]], C.berry, 2.6, T) + dots([[-23,-53],[0,-57],[23,-53]], '#f2d16b', 2.6, T)]
+};
+const ACC_FOR = {1:'flowercrown', 2:'shades', 3:'tiara', 4:'chef', 5:'headphones', 6:'fancy', 7:'cowboy', 8:'nightcap', 9:'halo', 10:'wizard', 11:'tophat', 12:'heartglasses', 13:'bowtie', 14:'bandana', 15:'antlers', 16:'party', 17:'flower', 18:'propeller', 19:'eyepatch', 20:'beret', 21:'crown'};
+const accUnlocked = d => (state.pets[d] || 0) >= PET_GOAL;
+const accOn = d => accUnlocked(d) && !(state.wear && state.wear[d] === false);
+const drawAcc = (day, h) => ACC[ACC_FOR[day]][1](hT(h), h.s);
 const BACK_PROPS = new Set(['wreath', 'ornament', 'star', 'mistletoe']);
 const HEAD_PROPS = new Set(['scarf', 'santa', 'bow', 'bowhead', 'collar', 'earmuffs', 'beanie', 'elf']);
 function deco(o){
@@ -972,6 +1007,7 @@ function drawCat(day, opt={}){
   props.filter(p => BACK_PROPS.has(p)).forEach(p => s += PROPS[p](P.h));
   s += `<g transform="translate(${W ? 0 : (o.dx||0)},0)">` + P.pre + P.body + head(P.h, o) + P.post;
   props.filter(p => !BACK_PROPS.has(p)).forEach(p => s += PROPS[p](P.h));
+  if (opt.acc !== false && accOn(day)) s += drawAcc(day, P.h);
   if (W && o.pose === 'bust') s += piece('M 26,201 C 30,172 58,160 100,167 C 142,160 170,172 174,201 Z', '#dfe6f3', '', 1, {lines:'M 60,180 l 6,-3 M 120,178 l 6,-3'});
   s += `</g>` + (W ? '' : deco(o)) + `</svg>`;
   return s;
@@ -1086,14 +1122,15 @@ const PRAISE = ['Purrfect.', 'Nailed it, Justin.', 'The cat approves.', 'Clever 
 /* ---------------- state ---------------- */
 const KEY = 'justin-catlendar-live';
 const YEAR = 2026;
-const fresh = () => ({opened:[], solved:[], pos:{}, pets:{}, updatedAt:0});
+const fresh = () => ({opened:[], solved:[], pos:{}, pets:{}, wear:{}, updatedAt:0});
 const days = a => Array.isArray(a) ? [...new Set(a.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 21))] : [];
 function clean(p){
   if (!p || typeof p !== 'object') return null;
-  const pos = {}, pets = {};
+  const pos = {}, pets = {}, wear = {};
+  if (p.wear && typeof p.wear === 'object') for (const [k, v] of Object.entries(p.wear)) if (days([k]).length && typeof v === 'boolean') wear[k] = v;
   if (p.pos && typeof p.pos === 'object') for (const [k, v] of Object.entries(p.pos)) if (days([k]).length && Array.isArray(v) && v.length === 2 && v.every(n => typeof n === 'number' && isFinite(n))) pos[k] = [Math.min(1, Math.max(0, v[0])), Math.min(1, Math.max(.36, v[1]))];
   if (p.pets && typeof p.pets === 'object') for (const [k, v] of Object.entries(p.pets)) if (days([k]).length && Number.isFinite(v) && v >= 0) pets[k] = Math.floor(v);
-  return {opened: days(p.opened), solved: days(p.solved), pos, pets, updatedAt: Number.isFinite(p.updatedAt) ? p.updatedAt : 0};
+  return {opened: days(p.opened), solved: days(p.solved), pos, pets, wear, updatedAt: Number.isFinite(p.updatedAt) ? p.updatedAt : 0};
 }
 let state = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw){ const p = clean(JSON.parse(raw)); if (p) state = p; } } catch (e) {}
@@ -1427,8 +1464,20 @@ function bindCat(c){
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pet(c); } });
 }
+function redrawSprite(c){ c.flip.innerHTML = drawCat(c.d, {world:true}); }
 function pet(c){
   state.pets[c.d] = (state.pets[c.d] || 0) + 1; save();
+  if (state.pets[c.d] === PET_GOAL){
+    redrawSprite(c);
+    toast(`${DAYS[c.d].breed} unlocked ${ACC[ACC_FOR[c.d]][0]}!`);
+    if (!reduceMotion()) for (let i = 0; i < 12; i++){
+      const st = document.createElement('div'); st.className = 'heart';
+      st.innerHTML = icon(['star', 'flake', 'star'][i % 3]);
+      st.style.left = c.x + 'px'; st.style.top = (c.y - K * depth(c.y) * .6) + 'px';
+      st.style.setProperty('--hx', (Math.cos(i / 12 * 6.28) * 60) + 'px'); st.style.setProperty('--hr', (i * 30) + 'deg'); st.style.animationDelay = (i * .03) + 's';
+      world.appendChild(st); setTimeout(() => st.remove(), 1600);
+    }
+  }
   c.mode = 'idle'; c.el.classList.remove('walking', 'pet'); void c.el.offsetWidth; c.el.classList.add('pet');
   c.until = performance.now() + 3500;
   const s = depth(c.y);
@@ -1445,12 +1494,18 @@ function showBubble(c){
   hideBubble();
   const n = state.pets[c.d] || 0, s = depth(c.y);
   bubble = document.createElement('div'); bubble.className = 'bubble sm2';
-  bubble.innerHTML = `<b>${DAYS[c.d].breed}</b><span>December ${c.d} · petted ${n} time${n === 1 ? '' : 's'}</span><button class="btn small sk">See card</button>`;
+  const acc = ACC[ACC_FOR[c.d]][0], un = n >= PET_GOAL;
+  bubble.innerHTML = `<b>${DAYS[c.d].breed}</b><span>Petted ${n} time${n === 1 ? '' : 's'}</span>
+    <span class="pet-goal">${un ? `Unlocked ${acc}!` : `${PET_GOAL - n} more pet${PET_GOAL - n === 1 ? '' : 's'} to unlock a surprise`}</span>
+    <span class="pet-bar"><i style="width:${Math.min(100, n / PET_GOAL * 100)}%"></i></span>
+    <span class="bub-btns">${un ? `<button class="btn small sk1" data-wear>${accOn(c.d) ? 'Take it off' : 'Put it on'}</button>` : ''}<button class="btn small sk" data-card>See card</button></span>`;
   world.appendChild(bubble);
   const bw = bubble.offsetWidth, left = clamp(c.x, bw/2 + 6, WW - bw/2 - 6);
   bubble.style.left = left + 'px'; bubble.style.top = Math.max(bubble.offsetHeight + 8, c.y - K * s * .92) + 'px';
   bubble.style.setProperty('--tail', clamp(50 + (c.x - left) / bw * 100, 12, 88) + '%');
-  bubble.querySelector('button').addEventListener('click', () => { hideBubble(); openSheet(c.d, c.el); });
+  bubble.querySelector('[data-card]').addEventListener('click', () => { hideBubble(); openSheet(c.d, c.el); });
+  const wb = bubble.querySelector('[data-wear]');
+  if (wb) wb.addEventListener('click', () => { state.wear = state.wear || {}; state.wear[c.d] = !accOn(c.d); save(); redrawSprite(c); showBubble(c); });
   clearTimeout(bubbleT); bubbleT = setTimeout(hideBubble, 4500);
 }
 function hideBubble(){ if (bubble){ bubble.remove(); bubble = null; } }
