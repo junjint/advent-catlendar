@@ -754,6 +754,16 @@ function bodyShape(d, o, bb, orient, lines, extra=''){
   out += `<g filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="${C.ink}" stroke-width="${SW}"/>${lines ? `<path d="${lines}" stroke="${o.ink ? C.light : C.ink}" stroke-width="${o.ink ? 1.6 : SW}"/>` : ''}</g>`;
   return out;
 }
+/* A furry leg: tapered from (x1,y1) to a round paw at (x2,y2), filled with the coat colour. */
+function leg(x1, y1, x2, y2, w1, w2, color, o){
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux, k = w2 * .8;
+  const P = (x, y) => `${f1(x)},${f1(y)}`;
+  const a = P(x1 + nx*w1/2, y1 + ny*w1/2), b = [x2 + nx*w2/2, y2 + ny*w2/2], c = [x2 - nx*w2/2, y2 - ny*w2/2], d = P(x1 - nx*w1/2, y1 - ny*w1/2);
+  const path = `M ${a} L ${P(...b)} C ${P(b[0] + ux*k, b[1] + uy*k)} ${P(c[0] + ux*k, c[1] + uy*k)} ${P(...c)} L ${d} Z`;
+  const tx = x2 + ux*k*.62, ty = y2 + uy*k*.62;
+  const toes = `M ${P(tx + nx*2.6, ty + ny*2.6)} L ${P(tx + nx*2.6 - ux*3.4, ty + ny*2.6 - uy*3.4)} M ${P(tx - nx*2.6, ty - ny*2.6)} L ${P(tx - nx*2.6 - ux*3.4, ty - ny*2.6 - uy*3.4)}`;
+  return o && o.ink ? piece(path, null, '', 1, {base: C.ink}) : piece(path, color, '', 1, {lines: toes});
+}
 const pawPath = (cx,cy) => `M ${cx-11},${cy+2} C ${cx-11},${cy-8} ${cx+11},${cy-8} ${cx+11},${cy+2} C ${cx+11},${cy+7} ${cx-11},${cy+7} ${cx-11},${cy+2} Z`;
 const pawToes = (cx,cy) => `M ${cx-4},${cy-1} L ${cx-4},${cy+3} M ${cx+4},${cy-1} L ${cx+4},${cy+3}`;
 
@@ -803,7 +813,8 @@ const POSES = {
     const d = 'M 134,100 C 122,72 76,70 56,86 C 44,96 46,116 60,122 C 84,128 116,124 136,114 Z';
     const lc = o.points || o.coat;
     let pre = tube('M 56,92 C 42,72 38,48 46,28', o.tailColor || lc, 12);
-    pre += tube('M 66,112 L 60,178', lc, 12) + tube('M 80,118 L 84,178', lc, 12) + tube('M 112,116 L 110,178', lc, 12) + tube('M 126,110 L 130,178', lc, 12);
+    /* far legs first, then near legs, so they overlap with a bit of depth */
+    pre += leg(70,108,62,178,17,14,lc,o) + leg(118,106,113,178,17,14,lc,o) + leg(84,112,88,181,18,15,lc,o) + leg(131,104,135,181,18,15,lc,o);
     return {h, pre, post:'', body: bodyShape(d, o, [46,72,138,126], 'v', '')};
   },
   back(o){
@@ -811,7 +822,7 @@ const POSES = {
     const d = 'M 70,148 C 66,126 90,112 124,112 C 158,112 180,124 178,144 C 176,160 152,166 124,166 C 96,166 74,162 70,148 Z';
     const lc = o.points || o.coat;
     let pre = tube('M 174,150 C 190,154 194,172 182,178', o.tailColor || lc, 13);
-    pre += tube('M 98,120 C 96,106 98,96 100,88', lc, 12) + tube('M 114,116 L 116,90', lc, 12) + tube('M 146,118 L 150,92', lc, 12) + tube('M 160,122 C 166,110 168,100 166,94', lc, 12);
+    pre += leg(100,126,98,90,16,13,lc,o) + leg(117,120,118,93,16,13,lc,o) + leg(146,121,150,95,16,13,lc,o) + leg(161,125,168,99,16,13,lc,o);
     return {h, pre, post:'', body: bodyShape(d, o, [66,110,180,168], 'v', 'M 98,150 C 120,156 146,154 160,146' + (o.fluff ? ' M 120,128 L 126,134 L 132,128 L 138,134' : ''))};
   },
   peek(o){
